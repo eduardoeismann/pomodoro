@@ -26,7 +26,7 @@ const Index: React.FC = () => {
   let phaseColor = '#E6533C' // default tomato
   let phaseBadgeText = 'Pronto para começar'
   let phaseBadgeBg = 'bg-[#E6533C]/15 border-[#E6533C]/30 text-[#E6533C]'
-  let statusMessage = 'Defina seus tempos e clique em Iniciar!'
+  let statusMessage: string | null = null
 
   if (phase === 'work') {
     phaseColor = '#E6533C'
@@ -112,10 +112,12 @@ const Index: React.FC = () => {
           </div>
         </ProgressRing>
 
-        {/* Status Line */}
-        <p className="text-center text-xs sm:text-sm text-[#8A93A6] min-h-5 mb-5 px-2 select-none">
-          {statusMessage}
-        </p>
+        {/* Status Line (hidden when there is nothing to say) */}
+        {statusMessage && (
+          <p className="text-center text-xs sm:text-sm text-[#8A93A6] min-h-5 mb-5 px-2 select-none">
+            {statusMessage}
+          </p>
+        )}
 
         {/* Primary Controls */}
         <TimerControls

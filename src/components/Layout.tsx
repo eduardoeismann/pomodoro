@@ -4,6 +4,7 @@ import { Volume2, VolumeX, Info } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { HowItWorksModal } from '@/components/HowItWorksModal'
 import { useSoundContext } from '@/contexts/SoundContext'
+import { PROJECT_NAME, NORRINGTON_URL, HYPERION_URL, externalLinkProps } from '@/lib/branding'
 
 export default function Layout() {
   const [modalOpen, setModalOpen] = useState(false)
@@ -32,7 +33,16 @@ export default function Layout() {
               🍅
             </span>
             <div className="flex flex-col">
-              <span className="font-bold tracking-tight text-lg text-[#F2F4F8]">Pomodoro</span>
+              <span className="font-bold tracking-tight text-lg text-[#F2F4F8]">
+                Pomodoro J.{' '}
+                <a
+                  href={NORRINGTON_URL}
+                  {...externalLinkProps}
+                  className="text-[#F2F4F8] hover:text-[#FFB84D] hover:underline underline-offset-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB84D] transition-colors"
+                >
+                  Norrington
+                </a>
+              </span>
               <span className="text-[11px] text-[#8A93A6] -mt-1 font-medium hidden sm:inline">
                 Foco e descanso
               </span>
@@ -79,12 +89,17 @@ export default function Layout() {
 
       {/* Footer */}
       <footer className="w-full border-t border-[#2A2F3A]/60 py-4 px-4 text-center text-xs text-[#8A93A6]">
-        <div className="max-w-4xl mx-auto flex items-center justify-center gap-2">
-          <span>Técnica Pomodoro — foco e descanso</span>
-          <span className="text-[#E6533C] text-[10px]" aria-hidden="true">
-            ●
+        <div className="max-w-4xl mx-auto flex items-center justify-center gap-1.5 flex-wrap">
+          <span>
+            {PROJECT_NAME} by{' '}
+            <a
+              href={HYPERION_URL}
+              {...externalLinkProps}
+              className="text-[#8A93A6] hover:text-[#F2F4F8] hover:underline underline-offset-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB84D] transition-colors"
+            >
+              Hyperion
+            </a>
           </span>
-          <span>Produtividade equilibrada</span>
         </div>
       </footer>
 

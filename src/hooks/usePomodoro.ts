@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { soundService } from '@/lib/sound'
+import { PROJECT_NAME, BASE_TITLE } from '@/lib/branding'
 
 export type PomodoroPhase = 'idle' | 'work' | 'rest' | 'cycle_complete'
 
@@ -128,9 +129,9 @@ export function usePomodoro() {
     } else if (phase === 'rest') {
       document.title = `${timeFormatted} — Descanso${isPaused ? ' (pausado)' : ''}`
     } else if (phase === 'cycle_complete') {
-      document.title = `🔔 Ciclo concluído! — Pomodoro`
+      document.title = `🔔 Ciclo concluído! — ${PROJECT_NAME}`
     } else {
-      document.title = `Pomodoro — Foco e Descanso`
+      document.title = BASE_TITLE
     }
   }, [remainingSeconds, phase, isPaused])
 

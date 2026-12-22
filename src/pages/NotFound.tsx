@@ -3,12 +3,13 @@ import { useLocation, Link } from 'react-router-dom'
 import { useEffect } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { PROJECT_NAME } from '@/lib/branding'
 
 const NotFound = () => {
   const location = useLocation()
 
   useEffect(() => {
-    document.title = 'Página não encontrada — Pomodoro'
+    document.title = `Página não encontrada — ${PROJECT_NAME}`
     console.error('404 Error: Rota inexistente:', location.pathname)
   }, [location.pathname])
 
@@ -29,7 +30,7 @@ const NotFound = () => {
         >
           <Link to="/">
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Voltar ao Pomodoro</span>
+            <span>Voltar ao {PROJECT_NAME}</span>
           </Link>
         </Button>
       </div>
