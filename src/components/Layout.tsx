@@ -95,7 +95,7 @@ export default function Layout() {
             <a
               href={HYPERION_URL}
               {...externalLinkProps}
-              className="text-[#8A93A6] hover:text-[#F2F4F8] hover:underline underline-offset-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB84D] transition-colors"
+              className="text-lime-400 motion-safe:[text-shadow:0_0_6px_rgba(163,230,53,0.45)] hover:text-lime-300 motion-safe:hover:[text-shadow:0_0_9px_rgba(163,230,53,0.6)] hover:underline underline-offset-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 transition-colors"
             >
               Hyperion
             </a>
